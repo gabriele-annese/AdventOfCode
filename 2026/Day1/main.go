@@ -15,6 +15,18 @@ func check(err error) {
 	}
 }
 
+// / Recupera i primi 3 elementi di una lista e li moltiplica
+func multiplyTopThree(ids []int) int {
+	top := ids[:3]
+
+	multply := 1
+	for _, id := range top {
+		multply *= id
+	}
+
+	return multply
+}
+
 func main() {
 	fileName := "input.txt"
 	ctx, err := os.Open(fileName)
@@ -25,9 +37,10 @@ func main() {
 	scanner := bufio.NewScanner(ctx)
 	for scanner.Scan() {
 		line := scanner.Text()
+		// Salvo il numero come chiave
 		number, err := strconv.Atoi(line)
 		check(err)
-		//--- Aumento la frequenza di uno
+		// Aumento la frequenza di uno
 		frequency[number] += 1
 	}
 
@@ -46,15 +59,15 @@ func main() {
 		return frequency[ids[i]] > frequency[ids[j]]
 	})
 
-	// recupero solo i primi 3
-	top := ids[:3]
-	log.Println(top)
+	fmt.Println("Risultato puzzle 1: ", multiplyTopThree(ids))
 
-	// li moltiplico
-	multiply := 1
-	for _, id := range top {
-		multiply *= id
-	}
+	// Ordino in ordine crescente
+	sort.Slice(ids, func(i, j int) bool {
+		return frequency[ids[i]] < frequency[ids[j]]
+	})
 
-	fmt.Println("Il risultato e': ", multiply)
+	multiplyTopThree(ids)
+
+	fmt.Println("Risultato puzzle 2: ", multiplyTopThree(ids))
+
 }
